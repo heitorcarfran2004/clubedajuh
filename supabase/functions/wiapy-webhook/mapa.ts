@@ -125,7 +125,7 @@ export const CHECKOUTS_HIDRODIAG = ["6ae57ac42da3da6ee2a99130", "6ae57ae1c2ac364
 // Toda compra grava "tear" (o 2º produto principal do app) e "bonus" (os bônus da miçanga,
 // que cobrem os prometidos no quiz). Bumps iguais aos do checkout dos brincos:
 // WhatsApp (não libera nada), bolsas, brincos (bump novo, libera o "principal") e colares.
-export const CHECKOUT_TEAR = "6b0ae0babf6780795d9c8c81";
+export const CHECKOUT_TEAR = "6b03cff0ba649e6c361190ef"; // ex-Vovocao reaproveitado (28/11); o 6b0ae0ba ficou sem e-mail verificado
 export const TEAR_BUMPS: Record<string, string> = {
   "6aa7c0e757a29d52f70fd676": "bolsas",     // +50 Projetos de Bolsas de Miçanga (R$ 7,90)
   "6b0ae0b4262e40853645ea05": "principal",  // +100 Projetos de Brincos de Miçanga (R$ 5,90)
