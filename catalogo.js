@@ -30,7 +30,7 @@ const CATALOGO = {
     titulo: '100 Pulseiras de Miçanga no Tear',
     sub: 'Pulseiras largas tecidas no tear, com gráfico fileira por fileira.',
     paginas: 200,
-    capa: 'assets/capas/tear.webp',
+    capa: 'assets/capas/tear2.webp',
     pdf: 'pdf/100-pulseiras-tear.pdf',
   },
   // os brincos como extra, para quem entrou pelas pulseiras no tear
