@@ -21,10 +21,14 @@ Deno.serve(async (req) => {
   // o e-mail é gravado sempre em minúsculas; eq, e não ilike, porque no ilike o "_"
   // de um e-mail vira curinga e abriria a conta de outra pessoa
   const { data, error } = await db.from("membros_compras")
-    .select("item, status").eq("email", email);
+    .select("item, status, nome, telefone, atualizado_em").eq("email", email);
   if (error) return Response.json({ erro: "falha" }, { status: 500, headers: CORS });
 
   // um item pode ter vindo em mais de um pagamento: vale se algum deles segue pago
-  const itens = [...new Set((data || []).filter((l) => l.status === "paid").map((l) => l.item))];
-  return Response.json({ itens }, { headers: CORS });
+  const pagas = (data || []).filter((l) => l.status === "paid");
+  const itens = [...new Set(pagas.map((l) => l.item))];
+  // nome e telefone da compra mais recente, para o app já abrir com o perfil preenchido
+  const recente = pagas.filter((l) => l.nome).sort((a, b) => String(b.atualizado_em).localeCompare(String(a.atualizado_em)))[0];
+  const tel = pagas.find((l) => l.telefone);
+  return Response.json({ itens, nome: recente?.nome || "", telefone: tel?.telefone || "" }, { headers: CORS });
 });

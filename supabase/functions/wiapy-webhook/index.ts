@@ -49,6 +49,8 @@ Deno.serve(async (req) => {
 
   const linhas = itens.map((it) => ({
     email, nome: corpo?.customer?.name || null, item: it.item, origem: it.origem,
+    // o perfil do app vem preenchido com o nome e o telefone da compra (21/10/2026)
+    telefone: corpo?.customer?.mobile_phone || corpo?.customer?.phone || null,
     pagamento_id: String(pagamento), status, valor: corpo?.payment?.amount ?? null,
     fonte: "webhook", atualizado_em: new Date().toISOString(),
   }));

@@ -1335,7 +1335,11 @@ function montarTudo() {
   document.getElementById('perfil-email').textContent = email || 'sem sessão';
 
   // ── card do produto principal, com barra de progresso ──
-  var pr = CATALOGO.principal;
+  // quem comprou só as pulseiras no tear tem elas como produto principal (28/11/2026);
+  // os brincos entram nos extras, com cadeado até comprar
+  var temTear = ACESSO.tem('tear'), soTear = temTear && !ACESSO.tem('principal');
+  var pr = soTear ? CATALOGO.tear : CATALOGO.principal;
+  var extras = (soTear ? [CATALOGO.brincosExtra] : temTear ? [CATALOGO.tear] : []).concat(CATALOGO.ofertas);
   var lida = lerProgresso(pr.slug);
   var pct = Math.round(lida / pr.paginas * 100);
   document.getElementById('bloco-principal').innerHTML =
@@ -1381,7 +1385,7 @@ function montarTudo() {
 
   // ── produtos extras: miniatura à esquerda; nome, páginas e botão empilhados à direita.
   //    comprado = abre no leitor e nao mostra preco; senao vai para o checkout com o valor ──
-  var ofertas = CATALOGO.ofertas.map(function (o) {
+  var ofertas = extras.map(function (o) {
     var livre = ACESSO.tem(o.slug);
     return '<a class="linha toque" href="' + (livre ? '#/ler/' + o.slug : o.checkout) + '">' +
       '<div class="mini"><img src="' + peq(o.capa) + '" alt="" loading="lazy" width="89" height="126"></div>' +
@@ -1443,8 +1447,8 @@ function montarTudo() {
 
   // ── biblioteca: só o que ela tem — o principal, os bônus se levou o Completo e os
   //    extras que comprou ──
-  var tudo = [CATALOGO.principal].concat(comBonus ? CATALOGO.bonus : [])
-    .concat(CATALOGO.ofertas.filter(function (o) { return ACESSO.tem(o.slug); }));
+  var tudo = [pr].concat(comBonus ? CATALOGO.bonus : [])
+    .concat(extras.filter(function (o) { return ACESSO.tem(o.slug); }));
   document.getElementById('conta-biblioteca').textContent =
     tudo.length + ' materiais · ' + tudo.reduce(function (s, l) { return s + l.paginas; }, 0) + ' páginas no total';
   document.getElementById('lista-biblioteca').innerHTML = tudo.map(function (l) {

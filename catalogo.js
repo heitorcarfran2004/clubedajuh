@@ -21,6 +21,27 @@ const CATALOGO = {
     pdf: 'pdf/100-brincos.pdf',
   },
 
+  // 2º produto principal (28/11/2026): 100 Pulseiras de Miçanga no Tear, vendido pelo
+  // quiz pulseirasdemicangas.vercel.app (checkout Wiapy 6b0ae0ba…). Quem comprou SÓ ele vê
+  // este card no lugar dos brincos, e os brincos viram extra (o bump de R$ 5,90 libera).
+  // As páginas são Projeto-NNN-p1/p2 do Entregável, em assets/livros/tear/pag-001…200.
+  tear: {
+    slug: 'tear',
+    titulo: '100 Pulseiras de Miçanga no Tear',
+    sub: 'Pulseiras largas tecidas no tear, com gráfico fileira por fileira.',
+    paginas: 200,
+    capa: 'assets/capas/tear.webp',
+    pdf: 'pdf/100-pulseiras-tear.pdf',
+  },
+  // os brincos como extra, para quem entrou pelas pulseiras no tear
+  brincosExtra: {
+    slug: 'principal', titulo: '100 Projetos de Brincos de Miçanga',
+    sub: 'Brincos de miçanga com gráfico e passo a passo ilustrado.',
+    paginas: 101, de: 'R$ 37', por: 'R$ 17,90',
+    capa: 'assets/capas/principal.webp',
+    pdf: 'pdf/100-brincos.pdf', checkout: 'https://pay.wiapy.com/ZWNeximymxS',
+  },
+
   // o carrossel horizontal
   bonus: [
     // Entrou em 13/09/2026 como Bônus 1, na frente dos outros cinco. Os slugs antigos
@@ -182,6 +203,7 @@ const CATALOGO = {
 // o leitor acha qualquer material pelo slug: principal, bônus ou extra
 CATALOGO.porSlug = (slug) =>
   slug === 'principal' ? CATALOGO.principal
+    : slug === 'tear' ? CATALOGO.tear
     : CATALOGO.bonus.find(b => b.slug === slug)
     || CATALOGO.ofertas.find(o => o.slug === slug);
 
