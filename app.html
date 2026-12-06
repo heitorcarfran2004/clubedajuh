@@ -1198,6 +1198,11 @@ a{text-decoration:none; color:inherit}
 if (!ACESSO.email()) location.replace('index.html');
 </script>
 <script src="catalogo.js"></script>
+<script>window.RASTREIO = { app: "micanga", email: function () { return ACESSO.email(); },
+  item: function (href) { var C = (typeof CATALOGO !== "undefined" && CATALOGO) || {}, cp = C.compra || {};
+    if (cp.bonus && href.indexOf(cp.bonus.link) === 0) return "bonus"; if (cp.videos && href.indexOf(cp.videos.link) === 0) return "videos";
+    var o = (C.ofertas || []).filter(function (x) { return x.checkout && href.indexOf(x.checkout) === 0; })[0]; return o && o.slug; } };</script>
+<script src="rastreio.js?v=1"></script>
 <script>
 /* ══════════════════════════════════════════════════════════════════════
    NAVEGACAO — tudo por hash, sem recarregar:
@@ -1416,6 +1421,7 @@ function montarTudo() {
     '<div class="pilula-video b"><span class="ic">' + RELOGIO + '</span>' +
       '<span><b>' + Math.floor(seg / 3600) + 'h' + String(Math.round(seg % 3600 / 60)).padStart(2, '0') +
       '</b><small>no total</small></span></div>';
+  if (!comVideos) RASTREIO.ev('viu_bloqueado', 'videos');
   document.getElementById('trava-videos').innerHTML = comVideos ? '' :
     '<div class="cartao-trava bloqueio">' +
       '<span class="cadeado-grande">' + CADEADO + '</span>' +
@@ -1983,6 +1989,7 @@ function abrirPopup(of) {
   document.getElementById('pop-sub').textContent = of.sub;
   document.getElementById('pop-valor').innerHTML =
     of.por + (of.de ? ' <s>' + of.de + '</s>' : '');
+  RASTREIO.ev('viu_bloqueado', of.slug, { via: 'popup' });
   var cta = document.getElementById('pop-cta');
   cta.href = of.link;
   cta.onclick = function () { popGravar('pop-ate', String(Date.now() + POP.DESCANSO_IDA)); };

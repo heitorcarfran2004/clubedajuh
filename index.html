@@ -126,6 +126,10 @@ button[disabled]{opacity:.7; cursor:default}
 
 <script src="acesso.js"></script>
 <script>
+// rastreio de uso (aba Apps do Tracker): só aqui na entrada para quem ainda não entrou; quem já entrou é contado no app.html
+if (!ACESSO.email()) { window.RASTREIO = { app: "micanga", email: function () { return ACESSO.email(); } }; document.write('<script src="rastreio.js?v=1"><\/script>'); }
+</script>
+<script>
 // O login pergunta à Edge Function o que esse e-mail comprou (ACESSO.consultar) e guarda
 // a resposta: é ela que decide o que o app abre. Sem senha: o e-mail é a chave.
 var form = document.getElementById('form');
@@ -150,6 +154,7 @@ form.addEventListener('submit', function (e) {
         'Se o problema continuar, escreva para suportedigitalht@gmail.com.');
     }
     ACESSO.entrar(email, r.itens);
+    if (window.RASTREIO) RASTREIO.ev('login');
     location.href = 'app.html';
   }).catch(function () {
     liberarBotao();
